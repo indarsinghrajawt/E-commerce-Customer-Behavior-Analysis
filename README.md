@@ -1,26 +1,33 @@
 # 🛒 E-commerce Customer Behavior Analysis
 
+## 🌐 Live Dashboard
+👉 https://e-commerce-customer-behavior-analysis-fusqq6cnqnj7qykquawnex.streamlit.app/
+
+---
+
 ## 📌 Project Overview
 This project analyzes customer spending behavior across different product categories using data visualization techniques.  
-An interactive dashboard is built to explore insights such as revenue distribution, spending patterns, and category performance.
+An interactive dashboard is developed to explore key insights such as revenue distribution, spending trends, and category performance.
+
+The dashboard is deployed using Streamlit, allowing users to interact with data in real-time. :contentReference[oaicite:0]{index=0}  
 
 ---
 
 ## 🎯 Objectives
-- Understand customer purchasing behavior  
-- Analyze category-wise revenue  
-- Identify spending patterns  
-- Generate meaningful insights using visualizations  
+- Analyze customer purchasing behavior  
+- Identify category-wise revenue patterns  
+- Understand spending distribution  
+- Generate meaningful insights from data  
 
 ---
 
 ## 📊 Features
-- Interactive dashboard using Streamlit  
-- Category-wise revenue analysis  
-- Spending distribution visualization  
-- Category vs spending comparison  
-- Filter-based data exploration  
-- Insight generation from data  
+- 🌐 Live interactive dashboard  
+- 📊 Revenue analysis by category  
+- 📈 Spending distribution visualization  
+- 📦 Category comparison  
+- 🎛️ Sidebar filters for dynamic analysis  
+- 🧠 Insight generation  
 
 ---
 
@@ -49,7 +56,7 @@ ecommerce-customer-behavior-analysis/
 
 ---
 
-## 🚀 How to Run
+## 🚀 How to Run Locally
 
 ### 1. Install dependencies
 ```
@@ -79,9 +86,9 @@ streamlit run app.py
 ---
 
 ## 🎯 Outcome
-This project demonstrates how data visualization can be used to understand customer behavior and support business decision-making.
+This project demonstrates how data visualization and interactive dashboards can be used to understand customer behavior and support business decision-making.
 
 ---
 
 ## 👤 Author
-Indar
+**Indar**
