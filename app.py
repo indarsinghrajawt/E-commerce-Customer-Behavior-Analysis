@@ -1,33 +1,14 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-from sklearn.cluster import KMeans
-from sklearn.preprocessing import StandardScaler
 
 st.set_page_config(page_title="E-commerce Customer Behavior Analysis", layout="wide")
 
-# ---------- CUSTOM UI ----------
-st.markdown("""
-<style>
-[data-testid="stAppViewContainer"] {
-    background: linear-gradient(135deg, #0f172a, #020617);
-    color: white;
-}
-
-.card {
-    background: rgba(255,255,255,0.05);
-    padding: 25px;
-    border-radius: 20px;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 0 20px rgba(0,255,255,0.2);
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: scale(1.05);
-}
-</style>
-""", unsafe_allow_html=True)
+# ---------- COMPACT UI ----------
+st.markdown(
+    "<style>section.main > div {padding-top: 1rem;}</style>",
+    unsafe_allow_html=True
+)
 
 # ---------- LOAD DATA ----------
 df = pd.read_csv("ecommerce.csv")
@@ -52,97 +33,74 @@ orders = len(df)
 
 c1, c2, c3 = st.columns(3)
 
-c1.markdown(f"<div class='card'><h3>💰 Revenue</h3><h1>₹{total}</h1></div>", unsafe_allow_html=True)
-c2.markdown(f"<div class='card'><h3>📊 Avg Spend</h3><h1>₹{avg}</h1></div>", unsafe_allow_html=True)
-c3.markdown(f"<div class='card'><h3>📦 Orders</h3><h1>{orders}</h1></div>", unsafe_allow_html=True)
+c1.metric("💰 Revenue", f"₹{total}")
+c2.metric("📊 Avg Spend", f"₹{avg}")
+c3.metric("📦 Orders", orders)
 
 st.markdown("---")
 
-# ---------- NAVIGATION ----------
-menu = st.sidebar.radio("Navigation", ["Overview", "Analysis", "Insights"])
+# ================= DASHBOARD GRID =================
 
-# ---------- OVERVIEW ----------
-if menu == "Overview":
+# Row 1
+col1, col2 = st.columns(2)
 
-    st.subheader("📊 Revenue by Category")
-
+with col1:
     fig1 = px.bar(
         df.groupby('Product_Category')['Total_Amount'].sum().reset_index(),
         x='Product_Category',
         y='Total_Amount',
         color='Product_Category',
-        text_auto=True
+        height=300
     )
-    fig1.update_layout(template="plotly_dark")
+    fig1.update_layout(template="plotly_dark", margin=dict(l=10,r=10,t=30,b=10))
     st.plotly_chart(fig1, use_container_width=True)
 
-    st.subheader("📈 Spending Trend")
-
-    fig2 = px.line(
-        df.sort_index(),
-        x=df.index,
-        y='Total_Amount'
+with col2:
+    fig2 = px.histogram(
+        df,
+        x='Total_Amount',
+        nbins=20,
+        height=300
     )
-    fig2.update_layout(template="plotly_dark")
+    fig2.update_layout(template="plotly_dark", margin=dict(l=10,r=10,t=30,b=10))
     st.plotly_chart(fig2, use_container_width=True)
 
-# ---------- ANALYSIS ----------
-elif menu == "Analysis":
+# Row 2
+col3, col4 = st.columns(2)
 
-    st.subheader("📦 Category vs Spend")
-
+with col3:
     fig3 = px.box(
         df,
         x='Product_Category',
         y='Total_Amount',
-        color='Product_Category'
+        color='Product_Category',
+        height=300
     )
-    fig3.update_layout(template="plotly_dark")
+    fig3.update_layout(template="plotly_dark", margin=dict(l=10,r=10,t=30,b=10))
     st.plotly_chart(fig3, use_container_width=True)
 
-    st.subheader("🍩 Category Distribution")
-
+with col4:
     fig4 = px.pie(
         df,
         names='Product_Category',
         values='Total_Amount',
-        hole=0.5
+        hole=0.5,
+        height=300
     )
-    fig4.update_layout(template="plotly_dark")
+    fig4.update_layout(template="plotly_dark", margin=dict(l=10,r=10,t=30,b=10))
     st.plotly_chart(fig4, use_container_width=True)
 
 # ---------- INSIGHTS ----------
-elif menu == "Insights":
+st.markdown("---")
+st.subheader("📊 Key Insights")
 
-    st.subheader("🔍 Data Insights")
+top_cat = df.groupby('Product_Category')['Total_Amount'].sum().idxmax()
+highest = df['Total_Amount'].max()
+lowest = df['Total_Amount'].min()
 
-    top_cat = df.groupby('Product_Category')['Total_Amount'].sum().idxmax()
-    highest = df['Total_Amount'].max()
-    lowest = df['Total_Amount'].min()
-
-    st.success(f"👉 Highest revenue category: {top_cat}")
-    st.info(f"👉 Highest transaction: ₹{highest}")
-    st.warning(f"👉 Lowest transaction: ₹{lowest}")
-
-    # Simple clustering (without mentioning AI)
-    X = df[['Total_Amount']]
-    scaler = StandardScaler()
-    X_scaled = scaler.fit_transform(X)
-
-    kmeans = KMeans(n_clusters=3, random_state=0)
-    df['Group'] = kmeans.fit_predict(X_scaled)
-
-    st.subheader("📊 Customer Groups")
-
-    fig5 = px.scatter(
-        df,
-        x=df.index,
-        y='Total_Amount',
-        color='Group',
-        size='Total_Amount'
-    )
-    fig5.update_layout(template="plotly_dark")
-    st.plotly_chart(fig5, use_container_width=True)
+st.success(f"👉 Highest revenue category: {top_cat}")
+st.info(f"👉 Highest transaction: ₹{highest}")
+st.warning(f"👉 Lowest transaction: ₹{lowest}")
 
 # ---------- FOOTER ----------
 st.markdown("---")
